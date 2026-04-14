@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Redirecting...</title>
+    <script> // 開始撰寫 JavaScript 腳本；script: 腳本
+        // 取得當前網址路徑並移除專案名稱部分，準備進行路由轉換
+        var path = window.location.pathname.replace('/LearnHub', ''); // 提取路徑資訊；var: 變數, path: 路徑, location: 位置, pathname: 路徑名, replace: 替換
+        // 將頁面重新導向至首頁，並透過雜湊值帶回原始路徑
+        window.location.replace('/LearnHub/#' + path); // 執行頁面替換導向；location: 位置, replace: 替換, path: 路徑
+    </script> // 結束腳本區域；script: 腳本
+</head>
+
+<body> </body>
+
+</html>

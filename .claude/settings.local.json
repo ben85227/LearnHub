@@ -4,7 +4,26 @@
       "Bash(npm create:*)",
       "Bash(npx create-vite@latest . --template vue)",
       "Bash(npm install:*)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(xargs sed:*)",
+      "Bash(cmd /c \"del /f /q \\\\\"C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub\\\\.git\\\\index.lock\\\\\"\")",
+      "Bash(cmd /c \"wmic process where name='git.exe' get processid,commandline 2>&1\")",
+      "Bash(cmd /c \"tasklist | findstr git\")",
+      "Bash(powershell -Command \"Remove-Item -Force 'C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub\\\\.git\\\\index.lock' -ErrorAction SilentlyContinue; Write-Output 'done'\")",
+      "Bash(powershell -Command \"Test-Path 'C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub\\\\.git\\\\index.lock'\")",
+      "Bash(powershell -Command \"Get-ChildItem 'C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub\\\\.git\\\\' -Filter '*.lock' | Select-Object Name, FullName, Length\")",
+      "Bash(powershell -Command \"Get-ChildItem 'C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub' -Recurse -Filter 'index.lock' -ErrorAction SilentlyContinue | Select-Object FullName\")",
+      "Bash(powershell -Command 'Get-ChildItem '\\\\''C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub\\\\.git\\\\'\\\\'' -Force | Where-Object { $_.Name -like '\\\\''*lock*'\\\\'' }')",
+      "Bash(ls -la \"C:/Users/User/Desktop/前端/project/LearnHub/.git/index\"*)",
+      "Bash(python3 -c \"import os; os.remove\\(r'C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub\\\\.git\\\\index.lock'\\); print\\('removed'\\)\")",
+      "Bash(powershell -Command \"[System.IO.File]::Delete\\('C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub\\\\.git\\\\index.lock'\\); Write-Output 'done'\")",
+      "Bash(powershell -Command ':*)",
+      "Bash(powershell -Command 'Get-Process | Where-Object { $_.Path -like '\\\\''*git*'\\\\'' -or $_.Name -like '\\\\''*git*'\\\\'' } | Format-Table Id, Name, Path -AutoSize')",
+      "Bash(powershell -Command \"Get-Process -Name 'git' -ErrorAction SilentlyContinue | Stop-Process -Force; Write-Output 'all git processes killed'\")",
+      "Bash(powershell -Command \"[System.IO.File]::Delete\\('C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub\\\\.git\\\\index.lock'\\)\")",
+      "Bash(powershell -Command \"Get-Process -Name 'git' -ErrorAction SilentlyContinue | Stop-Process -Force; [System.IO.File]::Delete\\('C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub\\\\.git\\\\index.lock'\\); Write-Output 'ready'\")",
+      "Bash(powershell -Command \"Get-Process -Name 'git' -ErrorAction SilentlyContinue | Stop-Process -Force; [System.IO.File]::Delete\\('C:\\\\Users\\\\User\\\\Desktop\\\\前端\\\\project\\\\LearnHub\\\\.git\\\\index.lock'\\)\")",
+      "Bash(GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.fsmonitor GIT_CONFIG_VALUE_0=false npm run deploy)"
     ]
   }
 }

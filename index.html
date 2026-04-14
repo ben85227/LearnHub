@@ -5,6 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LearnHub - 線上學習平台</title>
+    <script>
+    (function() {
+      if (window.location.hash) {
+        var path = window.location.hash.replace('#', '');
+        window.history.replaceState(null, null, window.location.origin + '/LearnHub' + path);
+      }
+    })();
+  </script>
   </head>
   <body>
     <div id="app"></div>
