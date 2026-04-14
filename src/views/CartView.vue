@@ -8,7 +8,7 @@
       <RouterLink
         to="/courses"
         class="inline-block px-6 py-2 rounded-full text-white font-medium"
-        style="background-color: #1DB8A2;"
+        style="background-color: #2563EB;"
       >去逛課程</RouterLink>
     </div>
 
@@ -51,7 +51,7 @@
           <RouterLink
             to="/checkout"
             class="block w-full py-3 rounded-full text-white font-bold text-center transition-opacity hover:opacity-90"
-            style="background-color: #1DB8A2;"
+            style="background-color: #2563EB;"
           >前往結帳</RouterLink>
         </div>
       </div>

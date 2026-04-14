@@ -22,7 +22,7 @@
       <!-- Category tag -->
       <span
         class="inline-block text-xs font-medium px-2 py-0.5 rounded-full mb-2"
-        style="background-color: #E6FAF8; color: #1DB8A2;"
+        style="background-color: #EFF6FF; color: #2563EB;"
       >{{ course.category }}</span>
 
       <!-- Title -->
@@ -63,3 +63,5 @@ defineProps({
   }
 })
 </script>
+
+<style lang="scss"></style>

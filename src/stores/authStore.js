@@ -1,19 +1,19 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import axios from 'axios'
+import { users } from '@/data/users.js'
 
 export const useAuthStore = defineStore('auth', () => {
   const user = ref(JSON.parse(localStorage.getItem('learnhub_user')) || null)
   const isLoggedIn = computed(() => !!user.value)
 
-  async function login(email, password) {
-    const res = await axios.get(`/api/users?email=${email}&password=${password}`)
-    if (res.data.length === 0) {
+  function login(email, password) {
+    const found = users.find(u => u.email === email && u.password === password)
+    if (!found) {
       throw new Error('帳號或密碼錯誤')
     }
-    user.value = res.data[0]
-    localStorage.setItem('learnhub_user', JSON.stringify(user.value))
-    return user.value
+    user.value = found
+    localStorage.setItem('learnhub_user', JSON.stringify(found))
+    return found
   }
 
   function logout() {

@@ -5,7 +5,7 @@
       <div class="text-center mb-8">
         <div
           class="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold text-2xl mx-auto mb-3"
-          style="background-color: #1DB8A2;"
+          style="background-color: #2563EB;"
         >L</div>
         <h1 class="text-2xl font-bold text-gray-800">登入 LearnHub</h1>
         <p class="text-gray-400 text-sm mt-1">繼續你的學習之旅</p>
@@ -20,7 +20,7 @@
             type="email"
             placeholder="test@learnhub.com"
             required
-            class="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#1DB8A2] focus:ring-2 focus:ring-[#1DB8A2]/20 transition-all"
+            class="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition-all"
           />
         </div>
         <div>
@@ -30,7 +30,7 @@
             type="password"
             placeholder="test1234"
             required
-            class="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#1DB8A2] focus:ring-2 focus:ring-[#1DB8A2]/20 transition-all"
+            class="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition-all"
           />
         </div>
 
@@ -41,7 +41,7 @@
           type="submit"
           :disabled="loading"
           class="w-full py-3 rounded-full text-white font-bold transition-opacity hover:opacity-90 disabled:opacity-60"
-          style="background-color: #1DB8A2;"
+          style="background-color: #2563EB;"
         >
           {{ loading ? '登入中...' : '登入' }}
         </button>

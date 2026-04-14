@@ -1,9 +1,9 @@
 <template>
-  <div v-if="loading" class="flex items-center justify-center min-h-96">
-    <div class="w-10 h-10 border-4 border-[#1DB8A2] border-t-transparent rounded-full animate-spin"></div>
+  <div v-if="!course" class="flex items-center justify-center min-h-96">
+    <p class="text-gray-400">課程不存在</p>
   </div>
 
-  <div v-else-if="course" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div v-else class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
       <!-- Left: Detail -->
@@ -11,7 +11,7 @@
         <!-- Category + Title -->
         <span
           class="inline-block text-xs font-medium px-2 py-0.5 rounded-full mb-3"
-          style="background-color: #E6FAF8; color: #1DB8A2;"
+          style="background-color: #EFF6FF; color: #2563EB;"
         >{{ course.category }}</span>
         <h1 class="text-3xl font-bold text-gray-800 mb-3">{{ course.title }}</h1>
         <p class="text-gray-500 mb-4">講師：<span class="font-medium text-gray-700">{{ course.teacher }}</span></p>
@@ -38,9 +38,9 @@
               class="flex items-center justify-between py-2 border-b border-gray-50 last:border-0"
             >
               <div class="flex items-center gap-3">
-                <span class="text-[#1DB8A2]">{{ ch.free ? '▶' : '🔒' }}</span>
+                <span class="text-[#2563EB]">{{ ch.free ? '▶' : '🔒' }}</span>
                 <span class="text-sm text-gray-700">{{ ch.title }}</span>
-                <span v-if="ch.free" class="text-xs px-1.5 py-0.5 rounded" style="background-color: #E6FAF8; color: #1DB8A2;">免費試看</span>
+                <span v-if="ch.free" class="text-xs px-1.5 py-0.5 rounded" style="background-color: #EFF6FF; color: #2563EB;">免費試看</span>
               </div>
               <span class="text-xs text-gray-400">{{ ch.duration }}</span>
             </li>
@@ -70,14 +70,14 @@
           <button
             @click="handleAddToCart"
             class="w-full py-3 rounded-full font-bold text-white mb-3 transition-opacity hover:opacity-90"
-            style="background-color: #1DB8A2;"
+            style="background-color: #2563EB;"
           >
             {{ inCart ? '✓ 已加入購物車' : '加入購物車' }}
           </button>
           <RouterLink
             to="/cart"
             class="block w-full py-3 rounded-full font-bold text-center border transition-colors hover:bg-gray-50"
-            style="border-color: #1DB8A2; color: #1DB8A2;"
+            style="border-color: #2563EB; color: #2563EB;"
           >直接購買</RouterLink>
         </div>
       </div>
@@ -86,18 +86,16 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import axios from 'axios'
+import { courses } from '@/data/courses.js'
 import { useCartStore } from '@/stores/cartStore'
 
 const route = useRoute()
 const cartStore = useCartStore()
-const course = ref(null)
-const loading = ref(true)
 
+const course = computed(() => courses.find(c => c.id == route.params.id))
 const inCart = computed(() => cartStore.items.some(i => i.id === course.value?.id))
-
 const discountPercent = computed(() => {
   if (!course.value) return 0
   return Math.round((1 - course.value.price / course.value.originalPrice) * 100)
@@ -108,13 +106,4 @@ function handleAddToCart() {
     cartStore.addItem(course.value)
   }
 }
-
-onMounted(async () => {
-  try {
-    const res = await axios.get(`/api/courses/${route.params.id}`)
-    course.value = res.data
-  } finally {
-    loading.value = false
-  }
-})
 </script>
