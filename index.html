@@ -5,7 +5,15 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LearnHub - 線上學習平台</title>
-    <script type="module" crossorigin src="/LearnHub/assets/index-CGzrbnhZ.js"></script>
+    <script>
+    (function() {
+      if (window.location.hash) {
+        var path = window.location.hash.replace('#', '');
+        window.history.replaceState(null, null, window.location.origin + '/LearnHub' + path);
+      }
+    })();
+  </script>
+    <script type="module" crossorigin src="/LearnHub/assets/index-200lkrMt.js"></script>
     <link rel="stylesheet" crossorigin href="/LearnHub/assets/index-DjtsvWb_.css">
   </head>
   <body>
